@@ -3,13 +3,13 @@
 # RUN apk add -U --no-cache ca-certificates
 
 # build UI
-FROM node:20-alpine as react-build
+FROM node:20.20.2-alpine as react-build
 WORKDIR /usr/src/app
 COPY ./web .
 RUN npm install -g corepack && corepack enable && yarn install && yarn build
 
 # build binary
-FROM golang:1.24 as golang-build
+FROM golang:1.27 as golang-build
 ENV CGO_ENABLED=0
 ENV GO111MODULE=on
 ENV GOPROXY=https://proxy.golang.org

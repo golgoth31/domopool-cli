@@ -6,7 +6,7 @@ DOCKER_USER ?= $(DOCKER_USER)
 DOCKER_PASS ?=
 
 DOCKER_BUILD_ARGS := --build-arg HTTP_PROXY=$(http_proxy) --build-arg HTTPS_PROXY=$(https_proxy)
-PROTOC_IMAGE := thethingsindustries/protoc:3.1.21
+PROTOC_IMAGE := thethingsindustries/protoc:3.1.34
 APP_VERSION := latest
 PACKAGE ?= $(shell go list ./... | grep configs)
 VERSION ?= $(shell git describe --tags --always || git rev-parse --short HEAD)
