@@ -4,6 +4,9 @@ on:
       - "v*.*.*"
   workflow_dispatch:
 name: Release
+permissions:
+  contents: read
+  packages: read
 jobs:
   release:
     name: Build and release
@@ -46,3 +49,5 @@ jobs:
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
+          secrets: |
+            npm_token=${{ github.token }}
