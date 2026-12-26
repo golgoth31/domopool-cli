@@ -5,8 +5,9 @@
 # build UI
 FROM node:26.15.1-alpine AS ui-build
 WORKDIR /usr/src/app
-COPY web/package.json web/package-lock.json ./
-RUN npm ci
+COPY web/package.json web/package-lock.json web/.npmrc ./
+RUN --mount=type=secret,id=npm_token \
+    NODE_AUTH_TOKEN="$(cat /run/secrets/npm_token)" npm ci
 COPY web/ ./
 RUN npm run typecheck && npm test && npm run build
 

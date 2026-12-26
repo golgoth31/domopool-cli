@@ -9,8 +9,8 @@ github.com/go-resty/resty/v2 v2.17.2 h1:FQW5oHYcIlkCNrMD2lloGScxcHJ0gkjshV3qcQAy
 github.com/go-resty/resty/v2 v2.17.2/go.mod h1:kCKZ3wWmwJaNc7S29BRtUhJwy7iqmn+2mLtQrOyQlVA=
 github.com/go-viper/mapstructure/v2 v2.4.0 h1:EBsztssimR/CONLSZZ04E8qAkxNYq4Qp9LvH92wZUgs=
 github.com/go-viper/mapstructure/v2 v2.4.0/go.mod h1:oJDH3BJKyqBA2TXFhDsKDGDTlndYOZ6rGS0BRZIxGhM=
-github.com/golgoth31/domopool-proto v1.2.2-0.20261226210839-d0f3f2c2554e h1:s/TiGGXa+CXV2rrV9qIOYDMS+XJQgx97+4J8oQZia6Q=
-github.com/golgoth31/domopool-proto v1.2.2-0.20261226210839-d0f3f2c2554e/go.mod h1:9V6nKK8ZF+u1sbfJGvglow3nCtvkVQDhrevNvpBWRvM=
+github.com/golgoth31/domopool-proto/v2 v2.2.1 h1:kolPhTDClT8+HWEfIzDv6FLhO0K7+S3MmSU0MJnuZTw=
+github.com/golgoth31/domopool-proto/v2 v2.2.1/go.mod h1:YGjk/8Zzx/VXAmiPGOjO+bmSJefcW/62Viom9hWYbH8=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=

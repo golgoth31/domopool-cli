@@ -20,7 +20,7 @@ import (
 	"time"
 
 	"github.com/go-resty/resty/v2"
-	domopool_proto "github.com/golgoth31/domopool-proto"
+	domopool_proto "github.com/golgoth31/domopool-proto/v2"
 	"github.com/spf13/cobra"
 	"google.golang.org/protobuf/proto"
 )
