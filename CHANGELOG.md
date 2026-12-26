@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/golgoth31/domopool-cli/compare/v1.2.0...v1.2.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* dispatch Docker release with --repo ([#85](https://github.com/golgoth31/domopool-cli/issues/85)) ([3e90b38](https://github.com/golgoth31/domopool-cli/commit/3e90b38fd716f4d5eadc16f48040ba75daee1b7e))
+
 ## [1.2.0](https://github.com/golgoth31/domopool-cli/compare/v1.1.15...v1.2.0) (2026-12-26)
 
 
