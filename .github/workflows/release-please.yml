@@ -23,8 +23,10 @@ jobs:
           manifest-file: .release-please-manifest.json
       # Tags created with GITHUB_TOKEN do not start other workflows, so the
       # existing Docker release is dispatched explicitly on the new tag.
+      # This job has no checkout, so gh needs --repo; otherwise it fails with
+      # "not a git repository" and the image is never published.
       - name: Publish Docker image
-        if: ${{ steps.release.outputs.release_created }}
+        if: ${{ steps.release.outputs.release_created == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run release.yml --ref "${{ steps.release.outputs.tag_name }}"
+        run: gh workflow run release.yml --repo "${{ github.repository }}" --ref "${{ steps.release.outputs.tag_name }}"
