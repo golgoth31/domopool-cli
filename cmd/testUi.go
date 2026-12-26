@@ -21,8 +21,8 @@ import (
 	"net/http"
 
 	"github.com/golgoth31/domopool-cli/internal/domoConfig"
-	"github.com/labstack/echo/v4"
-	"github.com/labstack/echo/v4/middleware"
+	"github.com/labstack/echo/v5"
+	"github.com/labstack/echo/v5/middleware"
 	"github.com/spf13/cobra"
 )
 
