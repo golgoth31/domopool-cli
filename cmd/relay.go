@@ -22,7 +22,7 @@ import (
 	"github.com/golgoth31/domopool-cli/internal/domoClient"
 	"github.com/golgoth31/domopool-cli/internal/domoConfig"
 	logger "github.com/golgoth31/domopool-cli/internal/log"
-	domopool_proto "github.com/golgoth31/domopool-proto"
+	domopool_proto "github.com/golgoth31/domopool-proto/v2"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 	"google.golang.org/protobuf/proto"

@@ -18,7 +18,7 @@ package cmd
 import (
 	"github.com/golgoth31/domopool-cli/internal/domoClient"
 	logger "github.com/golgoth31/domopool-cli/internal/log"
-	domopool_proto "github.com/golgoth31/domopool-proto"
+	domopool_proto "github.com/golgoth31/domopool-proto/v2"
 	"github.com/spf13/cobra"
 	"google.golang.org/protobuf/proto"
 )

@@ -27,7 +27,7 @@ import (
 	"github.com/go-resty/resty/v2"
 	"github.com/golgoth31/domopool-cli/internal/domoClient"
 	logger "github.com/golgoth31/domopool-cli/internal/log"
-	domopool_proto "github.com/golgoth31/domopool-proto"
+	domopool_proto "github.com/golgoth31/domopool-proto/v2"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 	"github.com/spf13/cobra"
