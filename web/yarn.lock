@@ -6026,7 +6026,7 @@ __metadata:
     react-scripts: ^5.0.1
     rewire: ^9.0.1
     tiny-warning: ^1.0.3
-    webpack: ^5.114.2
+    webpack: ^5.114.4
     yup: ^1.7.1
   peerDependencies:
     react: ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -14496,7 +14496,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack@npm:^5.114.2, webpack@npm:^5.64.4":
+"webpack@npm:^5.114.4, webpack@npm:^5.64.4":
   version: 5.114.4
   resolution: "webpack@npm:5.114.4"
   dependencies:
