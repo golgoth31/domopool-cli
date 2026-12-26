@@ -48,7 +48,7 @@
         "clsx": "^1.2.1",
         "eslint": "^8.57.1",
         "prettier": "^2.8.8",
-        "rewire": "^6.0.0",
+        "rewire": "^9.0.1",
         "webpack": "^5.75.0"
     },
     "packageManager": "yarn@3.8.7",
