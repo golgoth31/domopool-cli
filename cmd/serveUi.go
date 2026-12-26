@@ -16,11 +16,12 @@ limitations under the License.
 package cmd
 
 import (
-	"errors"
 	"fmt"
 	"io"
 	"io/fs"
+	"mime"
 	"net/http"
+	"path"
 	"text/template"
 
 	"github.com/golgoth31/domopool-cli/internal/domoClient"
@@ -71,27 +72,43 @@ var serveUiCmd = &cobra.Command{
 				client := domoClient.NewClient()
 				resp := client.Post(c.Request().URL.RequestURI(), c.Request().Body)
 				if resp.StatusCode() != 200 {
-					return errors.New(resp.Status())
+					return c.String(resp.StatusCode(), resp.Status())
 				}
-				// logger.StdLog.Error().Msgf("URI: %s", c.Request().URL.RequestURI())
-				return nil
+				contentType := resp.Header().Get("Content-Type")
+				if contentType == "" {
+					contentType = "text/plain"
+				}
+				return c.Blob(http.StatusOK, contentType, resp.Body())
 			},
 		)
+		serveIndex := func(c *echo.Context) error {
+			return c.Render(http.StatusOK, "index", box)
+		}
+		e.GET("/", serveIndex)
 		e.GET(
 			"/*",
-			echo.WrapHandler(
-				http.StripPrefix(
-					"/",
-					http.FileServer(
-						http.FS(web2root),
-					),
-				),
-			),
-		)
-		e.GET(
-			"/",
 			func(c *echo.Context) error {
-				return c.Render(http.StatusOK, "index", box)
+				fileName, spa := staticAssetOrSPA(c.Request().URL.Path, func(name string) bool {
+					file, err := web2root.Open(name)
+					if err != nil {
+						return false
+					}
+					defer file.Close()
+					info, err := file.Stat()
+					return err == nil && !info.IsDir()
+				})
+				if spa {
+					return serveIndex(c)
+				}
+				data, err := fs.ReadFile(web2root, fileName)
+				if err != nil {
+					return serveIndex(c)
+				}
+				contentType := mime.TypeByExtension(path.Ext(fileName))
+				if contentType == "" {
+					contentType = http.DetectContentType(data)
+				}
+				return c.Blob(http.StatusOK, contentType, data)
 			},
 		)
 

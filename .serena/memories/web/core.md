@@ -11,7 +11,5 @@ Routes (`web/src/routes.jsx`):
 Données: `GET /api/v1/config` en `arraybuffer`, décodage `web/src/proto/domopool_pb.js`.
 Relais: `web/src/components/RelayButton.jsx` poste sur `/api/v1/`.
 
-Build: `yarn build` = `node ./scripts/no-split.js`, sortie `web/build` avec `bundle.js` et `bundle.css`.
+Build: `npm run build` = `node ./scripts/build.cjs`, sortie `web/build` avec `bundle.js`. Le CSS est injecté dans `bundle.js`.
 `main.go` embed `web/build/*`: un build UI est requis avant `serveUi` / `make build`.
-
-`web/package.json` `proxy` pointe vers la box `192.168.11.183` pour `yarn start`.

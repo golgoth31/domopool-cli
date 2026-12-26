@@ -25,6 +25,7 @@ import (
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 	"github.com/spf13/cobra"
+	"google.golang.org/protobuf/proto"
 )
 
 // testUiCmd represents the testServer command
@@ -55,7 +56,11 @@ to quickly create a Cobra application.`,
 			},
 		}))
 		e.GET("/api/v1/config", func(c *echo.Context) error {
-			return c.JSON(http.StatusOK, config)
+			body, err := proto.Marshal(config)
+			if err != nil {
+				return err
+			}
+			return c.Blob(http.StatusOK, "text/plain", body)
 		})
 		port, _ := cmd.Flags().GetInt("port")
 		if err := e.Start(fmt.Sprintf(":%d", port)); err != nil {

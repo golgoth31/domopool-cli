@@ -2,6 +2,6 @@
 
 - Go: `go test ./...` depuis la racine. Aucun `*_test.go` aujourd'hui; la commande doit quand même passer.
 - Go lint: `golangci-lint run` si le binaire est disponible; sinon `make lint`.
-- UI: `cd web && yarn build` dès qu'un fichier `web/` change, car le binaire embed `web/build`.
+- UI: `cd web && npm run build` dès qu'un fichier `web/` change, car le binaire embed `web/build`.
 - Si la commande `serveUi` ou l'embed est touché: `make build` puis vérifier que `web/build/index.html` existe.
 - Ne pas lancer `make` sans cible: le défaut dépend de `swagger`.
