@@ -1,8 +1,4 @@
 {
-    "search.exclude": {
-        "**/.yarn": true,
-        "**/.pnp.*": true
-    },
-    "typescript.tsdk": "web/.yarn/sdks/typescript/lib",
+    "typescript.tsdk": "web/node_modules/typescript/lib",
     "typescript.enablePromptUseWorkspaceTsdk": true
 }

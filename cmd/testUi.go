@@ -21,9 +21,11 @@ import (
 	"net/http"
 
 	"github.com/golgoth31/domopool-cli/internal/domoConfig"
+	logger "github.com/golgoth31/domopool-cli/internal/log"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 	"github.com/spf13/cobra"
+	"google.golang.org/protobuf/proto"
 )
 
 // testUiCmd represents the testServer command
@@ -40,7 +42,7 @@ to quickly create a Cobra application.`,
 		config := domoConfig.GetConfig()
 
 		e := echo.New()
-		e.Use(middleware.Logger())
+		e.Use(middleware.RequestLogger())
 		e.Use(middleware.Recover())
 		e.Use(middleware.CORSWithConfig(middleware.CORSConfig{
 			AllowOrigins: []string{"*"},
@@ -53,11 +55,17 @@ to quickly create a Cobra application.`,
 				http.MethodDelete,
 			},
 		}))
-		e.GET("/api/v1/config", func(c echo.Context) error {
-			return c.JSON(http.StatusOK, config)
+		e.GET("/api/v1/config", func(c *echo.Context) error {
+			body, err := proto.Marshal(config)
+			if err != nil {
+				return err
+			}
+			return c.Blob(http.StatusOK, "text/plain", body)
 		})
 		port, _ := cmd.Flags().GetInt("port")
-		e.Logger.Fatal(e.Start(fmt.Sprintf(":%d", port)))
+		if err := e.Start(fmt.Sprintf(":%d", port)); err != nil {
+			logger.StdLog.Fatal().Err(err).Msg("Unable to start test UI server")
+		}
 	},
 }
 

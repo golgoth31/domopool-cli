@@ -1,6 +1,6 @@
 # Core
 
-CLI Go `domopool` + UI React embarquée pour piloter une box Domopool en HTTP/protobuf.
+CLI Go `domopool` + UI TypeScript embarquée pour piloter une box Domopool en HTTP/protobuf.
 
 ## Carte
 
@@ -10,7 +10,7 @@ CLI Go `domopool` + UI React embarquée pour piloter une box Domopool en HTTP/pr
 - `internal/domoConfig`: GET config protobuf.
 - `internal/log`: loggers zerolog CLI.
 - `configs/`: nom de service + Version/GitCommit/BuildDate injectés par ldflags.
-- `web/`: dashboard CRA. Détails: `mem:web/core`.
+- `web/`: dashboard TypeScript. Détails: `mem:web/core`.
 - Commandes et API box: `mem:cli/core`.
 
 ## Invariants
@@ -20,7 +20,7 @@ CLI Go `domopool` + UI React embarquée pour piloter une box Domopool en HTTP/pr
 - L'UI n'est servie que si `web/build` existe; `serveUi` écoute `:8080` et proxifie `/api/*`.
 - `web/src/proto/domopool_pb.js` est généré; ne pas l'éditer à la main.
 - Release Docker uniquement sur tags `v*.*.*` via `.github/workflows/release.yml`.
-- Pas de tests Go dans le dépôt.
+- Tests Go dans `cmd/`, tests web dans `web/src`; CI `.github/workflows/ci.yml` lance `make test`.
 
 ## Autres mémoires
 

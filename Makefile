@@ -29,17 +29,19 @@ override LDFLAGS += \
 default:  test lint build swagger
 
 test:
+	cd web && npm run typecheck && npm test && npm run build
+	go vet ./...
 	go test -v ./...
 
 build_assets:
-	cd web && yarn build
+	cd web && npm run build
 
 run:
 	go mod download
 	go run main.go
 
 build:
-	cd web && yarn build
+	cd web && npm run build
 	go build -ldflags '${LDFLAGS}' -o ./domopool main.go
 
 build_local:
