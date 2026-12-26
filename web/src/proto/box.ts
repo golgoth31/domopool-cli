@@ -1,16 +1,24 @@
+import { create, fromBinary, toBinary } from '@bufbuild/protobuf';
 import type { BoxConfig, PumpRelay, TimedRelay } from '../types';
-import * as pb from './domopool_pb.js';
+import {
+    ConfigSchema,
+    Pump_timing,
+    PumpSchema,
+    Relay_names,
+    Relay_states,
+    RelaySchema,
+} from './domopool_pb';
 
-const pumpTiming: Record<PumpRelay, number> = {
-    dyn: pb.Pump_timing.DYNAMIC,
-    half: pb.Pump_timing.HALF_DAY,
-    full: pb.Pump_timing.FULL_DAY,
+const pumpTiming: Record<PumpRelay, Pump_timing> = {
+    dyn: Pump_timing.dynamic,
+    half: Pump_timing.half_day,
+    full: Pump_timing.full_day,
 };
 
-const relayNames: Record<TimedRelay, number> = {
-    filter: pb.Relay_names.FILTER,
-    ch: pb.Relay_names.CH,
-    ph: pb.Relay_names.PH,
+const relayNames: Record<TimedRelay, Relay_names> = {
+    filter: Relay_names.filter,
+    ch: Relay_names.ch,
+    ph: Relay_names.ph,
 };
 
 const MAX_MINUTES = 300;
@@ -21,24 +29,20 @@ function toMinutes(value: number): number {
 }
 
 export function decodeConfig(bytes: Uint8Array): BoxConfig {
-    return pb.Config.deserializeBinary(bytes).toObject();
+    return fromBinary(ConfigSchema, bytes);
 }
 
 export function encodePump(relay: PumpRelay): Uint8Array {
-    const pump = new pb.Pump();
-    pump.setTiming(pumpTiming[relay]);
-    return pump.serializeBinary();
+    return toBinary(PumpSchema, create(PumpSchema, { timing: pumpTiming[relay] }));
 }
 
 export function encodeRelay(relay: TimedRelay, start: boolean, duration: number): Uint8Array {
-    const message = new pb.Relay();
-    message.setRelay(relayNames[relay]);
-    if (start) {
-        message.setState(pb.Relay_states.START);
-        message.setDuration(toMinutes(duration));
-    } else {
-        message.setState(pb.Relay_states.STOP);
-        message.setDuration(0);
-    }
-    return message.serializeBinary();
+    return toBinary(
+        RelaySchema,
+        create(RelaySchema, {
+            relay: relayNames[relay],
+            state: start ? Relay_states.start : Relay_states.stop,
+            duration: start ? toMinutes(duration) : 0,
+        }),
+    );
 }
