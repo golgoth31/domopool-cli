@@ -3,7 +3,7 @@
 # RUN apk add -U --no-cache ca-certificates
 
 # build UI
-FROM node:20.20.2-alpine as react-build
+FROM node:26.15.1-alpine as react-build
 WORKDIR /usr/src/app
 COPY ./web .
 RUN npm install -g corepack && corepack enable && yarn install && yarn build
