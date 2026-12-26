@@ -28,7 +28,7 @@ export default class GlobalForm extends React.Component {
             <div>
                 <h3>Global values</h3>
                 <Grid container spacing={2}>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="global.lcdBacklightDuration"
@@ -37,7 +37,7 @@ export default class GlobalForm extends React.Component {
                             validate={this.validateNumber}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="global.ackDuration"
@@ -46,7 +46,7 @@ export default class GlobalForm extends React.Component {
                             validate={this.validateNumber}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="global.ackTone"
@@ -55,7 +55,7 @@ export default class GlobalForm extends React.Component {
                             validate={this.validateNumber}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <FormControlLabel
                             control={<Field
                                 component={Checkbox}
@@ -67,7 +67,7 @@ export default class GlobalForm extends React.Component {
                             labelPlacement="start"
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <FormControlLabel
                             control={<Field
                                 component={Checkbox}

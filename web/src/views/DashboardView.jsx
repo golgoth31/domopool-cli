@@ -7,6 +7,7 @@ import {
     CardContent,
     Grid,
     CardHeader,
+    Stack,
     Typography,
 } from "@mui/material";
 import RelayButton from '../components/RelayButton';
@@ -46,13 +47,13 @@ export default function DashboardView() {
 
         let wp = config.metrics.wp / config.sensors.wp.vAccuracy;
         return (
-            <Grid container direction="row" spacing={2} justifyContent="center" alignItems="center">
-                <Grid item xs={6} >
+            <Grid container direction="row" spacing={2} sx={{ justifyContent: "center", alignItems: "center" }}>
+                <Grid size={6} >
                     <Card
                         variant="outlined"
                     >
                         <Grid container direction="row" spacing={0}>
-                            <Grid item xs={6}>
+                            <Grid size={6}>
                                 <Card
                                     variant="outlined"
                                 >
@@ -69,7 +70,7 @@ export default function DashboardView() {
                                     </CardContent>
                                 </Card>
                             </Grid>
-                            <Grid item xs={6}>
+                            <Grid size={6}>
                                 <Card
                                     variant="outlined"
                                 >
@@ -89,7 +90,7 @@ export default function DashboardView() {
                         </Grid >
                     </Card>
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <Card
                         variant="outlined"
                     >
@@ -106,7 +107,7 @@ export default function DashboardView() {
                         </CardContent>
                     </Card>
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <Card
                         variant="outlined"
                     >
@@ -123,7 +124,7 @@ export default function DashboardView() {
                         </CardContent>
                     </Card>
                 </Grid>
-                <Grid item xs={6}>
+                <Grid size={6}>
                     <Card
                         variant="outlined"
                     >
@@ -141,7 +142,7 @@ export default function DashboardView() {
                     </Card>
                 </Grid>
 
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Card
                         variant="outlined"
                     >
@@ -149,66 +150,54 @@ export default function DashboardView() {
                             title="Infos"
                         />
                         <CardContent>
-                            <Grid container direction="row" spacing={2} justifyContent="center" alignItems="center">
-                                <Grid item xs={6} >
-                                    <Grid container direction="column" spacing={2} alignItems="flex-start">
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                            >
-                                                {date.day + " " + date.monthShort + " " + date.year}
-                                            </Typography>
-                                        </Grid>
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                            >
-                                                {hours + "h" + minutes}
-                                            </Typography>
-                                        </Grid>
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                            >
-                                                {config.network.ip}
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
+                            <Grid container direction="row" spacing={2} sx={{ justifyContent: "center", alignItems: "center" }}>
+                                <Grid size={6} >
+                                    <Stack spacing={2} sx={{ width: "100%", alignItems: "flex-start" }}>
+                                        <Typography
+                                            variant="h5"
+                                        >
+                                            {date.day + " " + date.monthShort + " " + date.year}
+                                        </Typography>
+                                        <Typography
+                                            variant="h5"
+                                        >
+                                            {hours + "h" + minutes}
+                                        </Typography>
+                                        <Typography
+                                            variant="h5"
+                                        >
+                                            {config.network.ip}
+                                        </Typography>
+                                    </Stack>
                                 </Grid>
-                                <Grid item xs={6}>
-                                    <Grid container direction="column" spacing={2} alignItems="flex-end">
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                                color={config.states.netActive ? "success.main" : "error"}
-                                            >
-                                                NET
-                                            </Typography>
-                                        </Grid>
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                                color={config.states.mqttConnected ? "success.main" : "error"}
-                                            >
-                                                MQTT
-                                            </Typography>
-                                        </Grid>
-                                        <Grid item  >
-                                            <Typography
-                                                variant="h5"
-                                                color={config.states.ntp ? "success.main" : "error"}
-                                            >
-                                                TIME
-                                            </Typography>
-                                        </Grid>
-                                    </Grid>
+                                <Grid size={6}>
+                                    <Stack spacing={2} sx={{ width: "100%", alignItems: "flex-end" }}>
+                                        <Typography
+                                            variant="h5"
+                                            color={config.states.netActive ? "success" : "error"}
+                                        >
+                                            NET
+                                        </Typography>
+                                        <Typography
+                                            variant="h5"
+                                            color={config.states.mqttConnected ? "success" : "error"}
+                                        >
+                                            MQTT
+                                        </Typography>
+                                        <Typography
+                                            variant="h5"
+                                            color={config.states.ntp ? "success" : "error"}
+                                        >
+                                            TIME
+                                        </Typography>
+                                    </Stack>
                                 </Grid>
 
                             </Grid>
                         </CardContent>
                     </Card>
                 </Grid>
-                <Grid item xs={12}>
+                <Grid size={12}>
                     <Card
                         variant="outlined"
                     >
@@ -216,23 +205,23 @@ export default function DashboardView() {
                             title="Relay"
                         />
                         <CardContent>
-                            <Grid container direction="row" spacing={2} justifyContent="center" alignItems="center">
-                                <Grid item xs={4} >
+                            <Grid container direction="row" spacing={2} sx={{ justifyContent: "center", alignItems: "center" }}>
+                                <Grid size={4} >
                                     <RelayButton relay='dyn' state={config.states.dynamic} offColor='primary' />
                                 </Grid>
-                                <Grid item xs={4} >
+                                <Grid size={4} >
                                     <RelayButton relay='half' state={config.states.halfDay} offColor='primary' />
                                 </Grid>
-                                <Grid item xs={4} >
+                                <Grid size={4} >
                                     <RelayButton relay='full' state={config.states.fullDay} offColor='primary' />
                                 </Grid>
-                                <Grid item xs={4} >
+                                <Grid size={4} >
                                     <RelayButton relay='filter' state={config.states.filterOn} offColor='primary' />
                                 </Grid>
-                                <Grid item xs={4} >
+                                <Grid size={4} >
                                     <RelayButton relay='ch' state={config.states.chOn} offColor='primary' />
                                 </Grid>
-                                <Grid item xs={4}>
+                                <Grid size={4}>
                                     <RelayButton relay='ph' state={config.states.phOn} offColor='primary' />
                                 </Grid>
                             </Grid>

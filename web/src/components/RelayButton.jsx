@@ -113,21 +113,21 @@ function SimpleDialog(props) {
         <Dialog onClose={handleClose} aria-labelledby="simple-dialog-title" open={props.open}>
             <DialogTitle id="simple-dialog-title">Set duration for "{props.relay}" (in minutes)</DialogTitle>
             <DialogContent>
-                <Grid container spacing={2} alignItems="center">
-                    <Grid item xs={4}>
+                <Grid container spacing={2} sx={{ alignItems: "center" }}>
+                    <Grid size={4}>
                         State
                     </Grid>
-                    <Grid item xs={8}>
+                    <Grid size={8}>
                         <Switch
                             color="primary"
                             checked={state}
                             onChange={handleSwitch}
                         />
                     </Grid>
-                    <Grid item xs={3}>
+                    <Grid size={3}>
                         Duration
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={6}>
                         <Slider
                             value={typeof value === 'number' ? value : 0}
                             onChange={handleSliderChange}
@@ -137,7 +137,7 @@ function SimpleDialog(props) {
                             disabled={!state}
                         />
                     </Grid>
-                    <Grid item xs={3}>
+                    <Grid size={3}>
                         <Input
                             className={classes.input}
                             value={value}

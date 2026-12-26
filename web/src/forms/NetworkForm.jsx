@@ -55,7 +55,7 @@ export default class NetworkForm extends React.Component {
                 />
                 <br />
                 <Grid container spacing={2}>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="network.ip"
@@ -65,7 +65,7 @@ export default class NetworkForm extends React.Component {
                             disabled={this.state.ipDisabled}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="network.netmask"
@@ -75,7 +75,7 @@ export default class NetworkForm extends React.Component {
                             disabled={this.state.ipDisabled}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="network.gateway"
@@ -85,7 +85,7 @@ export default class NetworkForm extends React.Component {
                             disabled={this.state.ipDisabled}
                         />
                     </Grid>
-                    <Grid item>
+                    <Grid size="auto">
                         <Field
                             component={TextField}
                             name="network.dns"

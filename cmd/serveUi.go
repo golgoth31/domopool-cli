@@ -59,7 +59,7 @@ var serveUiCmd = &cobra.Command{
 		}
 		e.GET(
 			"/api/*",
-			func(c echo.Context) error {
+			func(c *echo.Context) error {
 				config := domoConfig.GetConfig()
 				body, _ := proto.Marshal(config)
 				return c.Blob(http.StatusOK, "text/plain", body)
@@ -67,7 +67,7 @@ var serveUiCmd = &cobra.Command{
 		)
 		e.POST(
 			"/api/*",
-			func(c echo.Context) error {
+			func(c *echo.Context) error {
 				client := domoClient.NewClient()
 				resp := client.Post(c.Request().URL.RequestURI(), c.Request().Body)
 				if resp.StatusCode() != 200 {
@@ -90,16 +90,14 @@ var serveUiCmd = &cobra.Command{
 		)
 		e.GET(
 			"/",
-			func(c echo.Context) error {
+			func(c *echo.Context) error {
 				return c.Render(http.StatusOK, "index", box)
 			},
 		)
 
-		e.Logger.Fatal(
-			e.Start(
-				fmt.Sprintf(":%d", port),
-			),
-		)
+		if err := e.Start(fmt.Sprintf(":%d", port)); err != nil {
+			logger.StdLog.Fatal().Err(err).Msg("Unable to start UI server")
+		}
 	},
 }
 
@@ -112,7 +110,7 @@ type Template struct {
 	templates *template.Template
 }
 
-func (t *Template) Render(w io.Writer, name string, data interface{}, c echo.Context) error {
+func (t *Template) Render(c *echo.Context, w io.Writer, name string, data any) error {
 	return t.templates.ExecuteTemplate(w, name, data)
 }
 

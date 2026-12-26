@@ -6,13 +6,13 @@ import {
 const TempForm = (props) => {
     return (
         <Grid container spacing={2}>
-            <Grid item>
+            <Grid size="auto">
                 <TempFields sensors={props.config} name="twout" />
             </Grid>
-            <Grid item>
+            <Grid size="auto">
                 <TempFields sensors={props.config} name="tamb" />
             </Grid>
-            <Grid item>
+            <Grid size="auto">
                 <TempFields sensors={props.config} name="twin" />
             </Grid>
         </Grid>
