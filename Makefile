@@ -29,6 +29,8 @@ override LDFLAGS += \
 default:  test lint build swagger
 
 test:
+	cd web && npm run typecheck && npm test && npm run build
+	go vet ./...
 	go test -v ./...
 
 build_assets:

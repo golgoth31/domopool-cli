@@ -1,6 +1,6 @@
 import { loadConfig } from '../dataprovider';
 import { el } from '../dom';
-import { isIP } from '../lib/ip';
+import { ipError, numberError } from '../lib/validate';
 import type { BoxConfig } from '../types';
 
 const NOTICE = 'The box API can read configuration, but it has no endpoint to save these fields.';
@@ -101,7 +101,7 @@ function globalSection(values: GlobalForm, onSaved: () => void): HTMLElement {
         const next = {
             lcdBacklightDuration: numberError(values.lcdBacklightDuration),
             ackDuration: numberError(values.ackDuration),
-            ackTone: numberError(values.ackTone),
+            ackTone: numberError(values.ackTone, true),
         };
         errors.lcdBacklightDuration.textContent = next.lcdBacklightDuration;
         errors.ackDuration.textContent = next.ackDuration;
@@ -211,27 +211,4 @@ function checkField(label: string, checked: boolean, onChange: (checked: boolean
     input.checked = checked;
     input.addEventListener('change', () => onChange(input.checked));
     return el('label', { className: 'check-row' }, [input, ' ' + label]);
-}
-
-function numberError(value: string): string {
-    if (value === '') {
-        return 'Required';
-    }
-    if (!/^[0-9]+(\.[0-9]+)?$/.test(value)) {
-        return 'Invalid duration';
-    }
-    return '';
-}
-
-function ipError(value: string, dhcp: boolean): string {
-    if (dhcp) {
-        return '';
-    }
-    if (!value) {
-        return 'Required';
-    }
-    if (!isIP(value)) {
-        return 'Invalid IP format';
-    }
-    return '';
 }

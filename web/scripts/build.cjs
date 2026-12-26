@@ -33,9 +33,6 @@ async function main() {
         format: 'iife',
         target: 'es2020',
         outfile: 'build/bundle.js',
-        alias: {
-            'google-protobuf': path.join(root, 'src/lib/jspb.js'),
-        },
         plugins: [cssInjectPlugin],
         legalComments: 'none',
     });

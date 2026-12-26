@@ -1,46 +1,26 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { alarmItems, formatBoxClock, formatMetric, pumpTimingName } from './uiHelpers.ts';
-import { isIP } from './ip.ts';
+import type { BoxConfig } from '../types';
+import { alarmItems, formatBoxClock, formatMetric, waterPressure } from './uiHelpers';
 
-test('pumpTimingName maps dashboard pump buttons to protobuf enum names', () => {
-    assert.equal(pumpTimingName('dyn'), 'DYNAMIC');
-    assert.equal(pumpTimingName('half'), 'HALF_DAY');
-    assert.equal(pumpTimingName('full'), 'FULL_DAY');
-    assert.equal(pumpTimingName('filter'), null);
-});
+type Alarms = NonNullable<BoxConfig['alarms']>;
 
-test('alarmItems lists every alarm flag, including active mqtt temps', () => {
-    const items = alarmItems({
-        filter: false,
-        ph: false,
-        ch: false,
-        rtc: false,
-        wpHigh: false,
-        wpLow: true,
-        wpBroken: false,
-        twFrost: false,
-        twHigh: false,
-        tambFrost: false,
-        reboot: false,
-        ads1115: {
-            notReady: false,
-            notStarted: false,
-            notConnected: false,
-        },
-        mqtt: {
-            metrics: false,
-            states: false,
-            alarms: false,
-            temps: true,
-        },
-    });
-
-    const byKey = Object.fromEntries(items.map((item) => [item.key, item]));
-    assert.equal(byKey.wpLow.active, true);
-    assert.equal(byKey.mqttTemps.active, true);
-    assert.equal(byKey.wpHigh.active, false);
-    assert.ok(items.length >= 16);
+test('alarmItems activates exactly the item matching each flag', () => {
+    const flags: Array<[string, Alarms]> = [
+        ...(['filter', 'ph', 'ch', 'rtc', 'wpLow', 'wpHigh', 'wpBroken', 'twFrost', 'twHigh', 'tambFrost', 'reboot'] as const)
+            .map((key): [string, Alarms] => [key, { [key]: true }]),
+        ['adsNotReady', { ads1115: { notReady: true } }],
+        ['adsNotStarted', { ads1115: { notStarted: true } }],
+        ['adsNotConnected', { ads1115: { notConnected: true } }],
+        ['mqttMetrics', { mqtt: { metrics: true } }],
+        ['mqttStates', { mqtt: { states: true } }],
+        ['mqttAlarms', { mqtt: { alarms: true } }],
+        ['mqttTemps', { mqtt: { temps: true } }],
+    ];
+    assert.equal(alarmItems({}).length, flags.length);
+    for (const [key, alarms] of flags) {
+        assert.deepEqual(alarmItems(alarms).filter((item) => item.active).map((item) => item.key), [key]);
+    }
 });
 
 test('formatMetric keeps two decimals and handles missing values', () => {
@@ -49,25 +29,14 @@ test('formatMetric keeps two decimals and handles missing values', () => {
     assert.equal(formatMetric(undefined), '—');
 });
 
-test('formatBoxClock keeps the clock written by the box', () => {
-    assert.deepEqual(formatBoxClock('2026-12-26T21:40:27Z'), {
-        dateLabel: '26 Dec 2026',
-        timeLabel: '21h40',
-    });
-    assert.deepEqual(formatBoxClock('2026-01-05T07:04:00+01:00'), {
-        dateLabel: '5 Jan 2026',
-        timeLabel: '07h04',
-    });
-    assert.deepEqual(formatBoxClock(''), {
-        dateLabel: '—',
-        timeLabel: '--h--',
-    });
+test('waterPressure is unknown without a sensor accuracy', () => {
+    assert.equal(waterPressure(150, 100), 1.5);
+    assert.equal(waterPressure(150, 0), undefined);
+    assert.equal(waterPressure(150, undefined), undefined);
 });
 
-test('isIP accepts box addresses and rejects incomplete values', () => {
-    assert.equal(isIP('192.168.11.183'), true);
-    assert.equal(isIP('255.255.255.0'), true);
-    assert.equal(isIP('2001:db8::1'), true);
-    assert.equal(isIP('192.168.11'), false);
-    assert.equal(isIP(''), false);
+test('formatBoxClock keeps the clock written by the box', () => {
+    assert.deepEqual(formatBoxClock('2026-12-26T21:40:27Z'), { dateLabel: '26 Dec 2026', timeLabel: '21h40' });
+    assert.deepEqual(formatBoxClock('2026-01-05T07:04:00+01:00'), { dateLabel: '5 Jan 2026', timeLabel: '07h04' });
+    assert.deepEqual(formatBoxClock(''), { dateLabel: '—', timeLabel: '--h--' });
 });

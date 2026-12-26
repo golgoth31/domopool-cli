@@ -2,14 +2,16 @@
     "name": "dashboard",
     "version": "0.1.0",
     "private": true,
-    "proxy": "http://192.168.11.183",
+    "engines": {
+        "node": ">=22"
+    },
     "dependencies": {
         "google-protobuf": "^4.0.3"
     },
     "scripts": {
         "start": "node ./scripts/build.cjs",
         "build": "node ./scripts/build.cjs",
-        "test": "node --test src/lib/uiHelpers.test.ts",
+        "test": "node ./scripts/test.cjs",
         "typecheck": "tsc --noEmit"
     },
     "devDependencies": {

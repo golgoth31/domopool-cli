@@ -142,6 +142,15 @@ body {
     outline-offset: 3px;
 }
 
+.relay-key.is-unknown {
+    background: #3a474d;
+}
+
+.relay-key[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
 .relay-key.is-idle {
     background: var(--idle);
 }
@@ -216,6 +225,11 @@ body {
 
 .drawer.is-closed {
     width: 72px;
+}
+
+.drawer.is-closed .nav-label,
+.drawer.is-closed .drawer-mark {
+    display: none;
 }
 
 .drawer-head {
@@ -340,21 +354,20 @@ body {
     color: #fff;
 }
 
-.dialog-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 20;
-}
-
 .dialog {
     width: min(460px, calc(100vw - 32px));
     background: var(--tile);
+    color: var(--foam);
     border: 1px solid var(--tile-edge);
     border-radius: 16px;
+    padding: 0;
+}
+
+.dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.dialog-body {
     padding: 20px;
 }
 

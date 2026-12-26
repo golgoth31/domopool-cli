@@ -171,7 +171,7 @@ added_modes:
 
 # initial prompt for the project. It will always be given to the LLM upon activating the project
 # (contrary to the memories, which are loaded on demand).
-initial_prompt: "CLI Go + UI React embarquée. Lire mem:core avant d'explorer. Le language server typescript doit être actif pour web/; s'il manque, redémarrer Serena."
+initial_prompt: "CLI Go + UI TypeScript embarquée. Lire mem:core avant d'explorer. Le language server typescript doit être actif pour web/; s'il manque, redémarrer Serena."
 
 # time budget (seconds) per tool call for the retrieval of additional symbol information
 # such as docstrings or parameter information.

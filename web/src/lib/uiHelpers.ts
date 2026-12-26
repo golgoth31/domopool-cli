@@ -1,18 +1,5 @@
 import type { BoxConfig, PumpRelay, RelayName } from '../types';
 
-export function pumpTimingName(relay: string): 'DYNAMIC' | 'HALF_DAY' | 'FULL_DAY' | null {
-    switch (relay) {
-        case 'dyn':
-            return 'DYNAMIC';
-        case 'half':
-            return 'HALF_DAY';
-        case 'full':
-            return 'FULL_DAY';
-        default:
-            return null;
-    }
-}
-
 export function isPumpRelay(relay: RelayName): relay is PumpRelay {
     return relay === 'dyn' || relay === 'half' || relay === 'full';
 }
@@ -22,6 +9,11 @@ export function formatMetric(value: number | undefined): string {
         return '—';
     }
     return value.toFixed(2);
+}
+
+// The box reports a raw value that means nothing without the sensor accuracy.
+export function waterPressure(raw: number | undefined, accuracy: number | undefined): number | undefined {
+    return accuracy ? (raw ?? 0) / accuracy : undefined;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

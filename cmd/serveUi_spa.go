@@ -5,18 +5,16 @@ import (
 	"strings"
 )
 
+// staticAssetOrSPA maps a URL path to an embedded file, or reports that the
+// dashboard page must be served. A missing path with an extension is neither.
 func staticAssetOrSPA(urlPath string, fileExists func(string) bool) (string, bool) {
-	cleaned := path.Clean("/" + urlPath)
-	if cleaned == "/" || cleaned == "/index.html" {
-		return "", true
-	}
-
-	rel := strings.TrimPrefix(cleaned, "/")
-	if rel == "." || strings.HasPrefix(rel, "..") {
+	// Cleaning a rooted path removes every "..".
+	rel := strings.TrimPrefix(path.Clean("/"+urlPath), "/")
+	if rel == "" || rel == "index.html" {
 		return "", true
 	}
 	if fileExists(rel) {
 		return rel, false
 	}
-	return "", true
+	return "", path.Ext(rel) == ""
 }

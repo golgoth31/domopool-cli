@@ -9,7 +9,11 @@ export function renderAlarms(root: HTMLElement): void {
 
     loadConfig()
         .then((config) => {
-            const items = alarmItems(config.alarms || {});
+            // No alarm data is not the same as no alarm.
+            if (!config.alarms) {
+                throw new Error('État des alarmes indisponible');
+            }
+            const items = alarmItems(config.alarms);
             const activeCount = items.filter((item) => item.active).length;
             const summary = activeCount === 0
                 ? 'Aucune alarme active'

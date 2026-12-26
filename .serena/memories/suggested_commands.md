@@ -7,7 +7,7 @@ Depuis la racine, sauf mention contraire.
 - Binaire local: `make build` = `npm run build` puis `go build -o ./domopool`.
 - Binaire sans rebuild UI: `make build_local`.
 - Servir l'UI: `./domopool serveUi` ou `go run main.go serveUi` après `npm run build`.
-- Tests Go: `make test` / `go test -v ./...`.
+- Tout vérifier (web + Go): `make test`. Go seul: `go test ./...`.
 - Lint Go: `make lint` (installe golangci-lint v1.15 via `go get` s'il est absent).
 - Image: `make build_docker`.
 - Artefacts: `make artifact_linux`, `make artifact_darwin`.

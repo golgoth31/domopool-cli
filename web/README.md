@@ -4,7 +4,7 @@ Interface web servie par le binaire `domopool`. Le build produit des fichiers st
 
 ## Scripts
 
-Dans `web/` :
+Node 22 ou plus. Dans `web/` :
 
 ```bash
 npm ci
@@ -15,4 +15,4 @@ npm run typecheck
 
 `npm run build` écrit `build/index.html`, `build/bundle.js`, `build/favicon.ico` et `build/robots.txt`. Le CSS est inclus dans `bundle.js`.
 
-Le Makefile et le Dockerfile lancent `npm run build`.
+Le Dockerfile lance `typecheck`, `test` puis `build`. `make test` (utilisé par la CI) fait de même avant les tests Go.

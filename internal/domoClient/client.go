@@ -9,16 +9,30 @@ import (
 	"github.com/spf13/viper"
 )
 
-func NewClient() *DomoClient {
-	var client DomoClient
-	client.Client = resty.New()
+// proxyTimeout stays below the 10s polling interval of the web UI.
+const proxyTimeout = 8 * time.Second
 
-	client.Client.HostURL = fmt.Sprintf(
+func boxURL() string {
+	return fmt.Sprintf(
 		"%s://%s:%d",
 		viper.GetString("boxScheme"),
 		viper.GetString("boxHost"),
 		viper.GetInt("boxPort"),
 	)
+}
+
+// NewProxyClient returns a client for long-running servers: errors are returned
+// to the caller, and requests are never retried, so a relay command is sent at
+// most once.
+func NewProxyClient() *resty.Client {
+	return resty.New().SetBaseURL(boxURL()).SetTimeout(proxyTimeout)
+}
+
+func NewClient() *DomoClient {
+	var client DomoClient
+	client.Client = resty.New()
+
+	client.Client.HostURL = boxURL()
 	client.Client.SetRetryCount(3)
 	client.Client.SetRetryWaitTime(5 * time.Second)
 

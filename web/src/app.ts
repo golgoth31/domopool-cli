@@ -1,12 +1,15 @@
 import './index.css';
 import { loadConfig } from './dataprovider';
 import { el } from './dom';
-import type { BoxConfig } from './types';
+import { createHomeStore } from './homeStore';
 import { renderAlarms } from './views/alarms';
 import { renderConfig } from './views/config';
 import { renderHome } from './views/home';
 
 type Page = 'home' | 'config' | 'alarms';
+
+const POLL_MS = 10000;
+const SETTLE_MS = 2000;
 
 function currentPath(): string {
     return window.location.pathname.replace(/\/+$/, '') || '/';
@@ -27,94 +30,88 @@ function navigate(path: string): void {
     window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
+// The shell is built once, so toggling the drawer keeps what is typed in a page.
 function mount(root: HTMLElement): void {
     let open = true;
-    let path = currentPath();
-    let config: BoxConfig | null = null;
-    let error: string | null = null;
+    let page: Page = 'home';
     let timer = 0;
+    let content = el('main', { className: 'content' });
 
-    const content = el('main', { className: 'content' });
+    const store = createHomeStore({
+        load: loadConfig,
+        settle: () => new Promise((resolve) => window.setTimeout(resolve, SETTLE_MS)),
+        onChange: () => {
+            if (page === 'home') {
+                renderHome(content, store);
+            }
+        },
+    });
 
-    const refreshHome = () => {
-        if (pageFor(path) !== 'home') {
-            return Promise.resolve();
-        }
-        return loadConfig()
-            .then((next) => {
-                config = next;
-                error = null;
-                if (!document.querySelector('.dialog-backdrop')) {
-                    renderHome(content, config, error, refreshHome);
-                }
-            })
-            .catch((err: unknown) => {
-                error = err instanceof Error ? err.message : 'Unable to load configuration';
-                if (!config) {
-                    renderHome(content, config, error, refreshHome);
-                }
-            });
-    };
-
-    const render = () => {
-        path = currentPath();
-        const page = pageFor(path);
-        const homePath = path.startsWith('/ui') ? '/ui/' : '/';
-        window.clearInterval(timer);
-
-        const drawerToggle = el('button', {
-            type: 'button',
-            className: 'icon-button',
-            'aria-label': 'Réduire le menu',
-            text: open ? '‹' : '›',
-        });
-        drawerToggle.addEventListener('click', () => {
-            open = !open;
-            render();
-        });
-
-        const nav = (label: string, icon: string, target: string, active: boolean) => {
-            const link = el('a', {
-                className: active ? 'nav-link active' : 'nav-link',
-                href: target,
-                title: label,
-            }, [
-                el('span', { className: 'nav-icon', text: icon }),
-                open ? el('span', { text: label }) : null,
-            ]);
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                navigate(target);
-            });
-            return link;
-        };
-
-        const shell = el('div', { className: 'shell' }, [
-            el('header', { className: 'topbar' }, [
-                open ? null : openButton(() => {
-                    open = true;
-                    render();
-                }),
-                el('div', { className: 'shell-brand' }, [
-                    el('strong', { text: 'Domopool' }),
-                    el('span', { text: 'Contrôle du bassin' }),
-                ]),
-            ]),
-            el('aside', { className: open ? 'drawer' : 'drawer is-closed' }, [
-                el('div', { className: 'drawer-head' }, [
-                    open ? el('span', { className: 'drawer-mark', 'aria-hidden': 'true', text: '●' }) : null,
-                    drawerToggle,
-                ]),
-                el('nav', {}, [
-                    nav('Home', '⌂', homePath, page === 'home'),
-                    nav('Config', '⚙', homePath === '/' ? '/config' : '/ui/config', page === 'config'),
-                    nav('Alarms', '!', homePath === '/' ? '/alarms' : '/ui/alarms', page === 'alarms'),
-                ]),
-            ]),
-            content,
+    const prefix = currentPath().startsWith('/ui') ? '/ui' : '';
+    const links = ([
+        ['home', 'Home', '⌂', prefix + '/'],
+        ['config', 'Config', '⚙', prefix + '/config'],
+        ['alarms', 'Alarms', '!', prefix + '/alarms'],
+    ] as const).map(([name, label, icon, target]) => {
+        const link = el('a', { className: 'nav-link', href: target, title: label }, [
+            el('span', { className: 'nav-icon', text: icon }),
+            el('span', { className: 'nav-label', text: label }),
         ]);
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            navigate(target);
+        });
+        return { name, link };
+    });
 
-        root.replaceChildren(shell);
+    const openButton = el('button', { type: 'button', className: 'icon-button', 'aria-label': 'open drawer', text: '☰' });
+    const toggle = el('button', { type: 'button', className: 'icon-button', 'aria-label': 'Réduire le menu' });
+    const drawer = el('aside', { className: 'drawer' }, [
+        el('div', { className: 'drawer-head' }, [
+            el('span', { className: 'drawer-mark', 'aria-hidden': 'true', text: '●' }),
+            toggle,
+        ]),
+        el('nav', {}, links.map(({ link }) => link)),
+    ]);
+    const syncDrawer = () => {
+        drawer.classList.toggle('is-closed', !open);
+        toggle.textContent = open ? '‹' : '›';
+        openButton.hidden = open;
+    };
+    openButton.addEventListener('click', () => {
+        open = true;
+        syncDrawer();
+    });
+    toggle.addEventListener('click', () => {
+        open = !open;
+        syncDrawer();
+    });
+    syncDrawer();
+
+    root.replaceChildren(el('div', { className: 'shell' }, [
+        el('header', { className: 'topbar' }, [
+            openButton,
+            el('div', { className: 'shell-brand' }, [
+                el('strong', { text: 'Domopool' }),
+                el('span', { text: 'Contrôle du bassin' }),
+            ]),
+        ]),
+        drawer,
+        content,
+    ]));
+
+    const showPage = () => {
+        page = pageFor(currentPath());
+        window.clearInterval(timer);
+        document.querySelectorAll('dialog').forEach((dialog) => dialog.close());
+        for (const { name, link } of links) {
+            link.classList.toggle('active', name === page);
+        }
+
+        // A fresh node per page: a late response writes into the detached one.
+        const next = el('main', { className: 'content' });
+        content.replaceWith(next);
+        content = next;
 
         if (page === 'config') {
             renderConfig(content);
@@ -124,24 +121,13 @@ function mount(root: HTMLElement): void {
             renderAlarms(content);
             return;
         }
-        renderHome(content, config, error, refreshHome);
-        refreshHome();
-        timer = window.setInterval(refreshHome, 10000);
+        renderHome(content, store);
+        void store.refresh();
+        timer = window.setInterval(() => void store.poll(), POLL_MS);
     };
 
-    window.addEventListener('popstate', render);
-    render();
-}
-
-function openButton(onClick: () => void): HTMLButtonElement {
-    const button = el('button', {
-        type: 'button',
-        className: 'icon-button',
-        'aria-label': 'open drawer',
-        text: '☰',
-    });
-    button.addEventListener('click', onClick);
-    return button;
+    window.addEventListener('popstate', showPage);
+    showPage();
 }
 
 const root = document.getElementById('root');

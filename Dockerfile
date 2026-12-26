@@ -8,7 +8,7 @@ WORKDIR /usr/src/app
 COPY web/package.json web/package-lock.json ./
 RUN npm ci
 COPY web/ ./
-RUN npm run build
+RUN npm run typecheck && npm test && npm run build
 
 # build binary
 FROM golang:1.27 AS golang-build
