@@ -4,7 +4,7 @@ go 1.27.5
 
 require (
 	github.com/go-resty/resty/v2 v2.17.2
-	github.com/golgoth31/domopool-proto v1.2.1
+	github.com/golgoth31/domopool-proto v1.2.2-0.20261226210839-d0f3f2c2554e
 	github.com/labstack/echo/v5 v5.5.0
 	github.com/logrusorgru/aurora/v4 v4.0.0
 	github.com/mitchellh/go-homedir v1.1.0

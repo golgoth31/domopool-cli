@@ -6,7 +6,8 @@
         "node": ">=22"
     },
     "dependencies": {
-        "google-protobuf": "^4.0.3"
+        "@bufbuild/protobuf": "^2.17.0",
+        "@golgoth31/domopool-proto": "https://github.com/golgoth31/domopool-proto/archive/refs/tags/v2.2.0.tar.gz"
     },
     "scripts": {
         "start": "node ./scripts/build.cjs",

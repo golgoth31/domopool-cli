@@ -7,6 +7,6 @@
 - Chemins API: souvent `/api/v1/...`; certains helpers passent par `api.version` viper.
 - Logs CLI: `logger.StdLog` / `SuccessLog` / `StepLog` depuis `internal/log`.
 - UI: vues dans `web/src/views`, shell dans `web/src/app.ts`, appels via `web/src/dataprovider.ts`.
-- L'UI décode la config avec `decodeConfig` (`web/src/proto/box.ts`).
+- L'UI décode la config avec `decodeConfig` (`web/src/proto/box.ts`), qui importe `@golgoth31/domopool-proto/typescript`.
 - `serveUi` injecte host/port/scheme dans `web/public/index.html`, mais le dataprovider actuel utilise `window.location`.
 - En-têtes de licence incohérents: GPL dans `main.go`/`cmd/root.go`, boilerplate Apache Cobra dans plusieurs commandes.
