@@ -46,7 +46,7 @@
         "@babel/plugin-proposal-private-property-in-object": "^7.21.11",
         "@yarnpkg/pnpify": "^4.1.8",
         "clsx": "^2.1.1",
-        "eslint": "^8.57.1",
+        "eslint": "^10.17.0",
         "prettier": "^3.10.3",
         "rewire": "^9.0.1",
         "webpack": "^5.114.4"
