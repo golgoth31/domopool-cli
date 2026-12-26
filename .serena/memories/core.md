@@ -18,7 +18,7 @@ CLI Go `domopool` + UI TypeScript embarquée pour piloter une box Domopool en HT
 - La box par défaut est `192.168.11.183:80` en HTTP. Config utilisateur: `~/.domopool-cli.yaml`.
 - Flags persistants: `--box-host`, `--box-port`, `--box-scheme`, `--api-version`, `--config`, `--debug`.
 - L'UI n'est servie que si `web/build` existe; `serveUi` écoute `:8080` et proxifie `/api/*`.
-- `web/src/proto/domopool_pb.ts` est généré; ne pas l'éditer à la main.
+- Le stub TypeScript vient de `@golgoth31/domopool-proto`; ne pas le copier ni l'éditer dans ce dépôt.
 - Release Docker uniquement sur tags `v*.*.*` via `.github/workflows/release.yml`.
 - Tests Go dans `cmd/`, tests web dans `web/src`; CI `.github/workflows/ci.yml` lance `make test`.
 

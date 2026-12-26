@@ -7,7 +7,7 @@ import {
     Relay_names,
     Relay_states,
     RelaySchema,
-} from './domopool_pb';
+} from '@golgoth31/domopool-proto/typescript';
 
 const pumpTiming: Record<PumpRelay, Pump_timing> = {
     dyn: Pump_timing.dynamic,
