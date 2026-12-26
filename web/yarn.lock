@@ -7051,7 +7051,7 @@ __metadata:
     eslint: ^8.57.1
     formik: ^2.4.9
     formik-mui: ^5.0.0-alpha.1
-    google-protobuf: ^3.21.4
+    google-protobuf: ^4.0.3
     is-ip: ^5.0.1
     luxon: ^3.1.0
     prettier: ^2.8.8
@@ -9041,10 +9041,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"google-protobuf@npm:^3.21.4":
-  version: 3.21.4
-  resolution: "google-protobuf@npm:3.21.4"
-  checksum: 048fa2cb579f5f88c977774b2ae36851807379d9329a6895fe3685df69ba6c927e2ff463d08d5eecd56becd9c65bca406f34f90e27984a3077e8629bb3a2a766
+"google-protobuf@npm:^4.0.3":
+  version: 4.0.3
+  resolution: "google-protobuf@npm:4.0.3"
+  checksum: caf18c829b9cf8f0fa73f88846e5eb1b1681fe5b45dc252d18f9c224b09d3cbf53ba1bf32ecf2d3d0f6868969df3189d16a21d4ce7aa089d130e5055c682ae7f
   languageName: node
   linkType: hard
 
