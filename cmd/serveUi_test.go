@@ -126,3 +126,38 @@ func TestStaticRoutes(t *testing.T) {
 		})
 	}
 }
+
+func TestCrossOriginCommandsAreRejected(t *testing.T) {
+	cases := []struct {
+		name    string
+		headers map[string]string
+		code    int
+	}{
+		{"cross-site fetch", map[string]string{"Sec-Fetch-Site": "cross-site"}, http.StatusForbidden},
+		{"foreign origin over plain HTTP", map[string]string{"Origin": "http://evil.test"}, http.StatusForbidden},
+		{"same origin", map[string]string{"Origin": "http://example.com"}, http.StatusOK},
+		{"non-browser client", nil, http.StatusOK},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			calls := 0
+			url := boxServer(t, func(http.ResponseWriter, *http.Request) { calls++ })
+			server, err := newUIServer(testAssets(), resty.New().SetBaseURL(url), "api/v1/config", &IndexTemplate{})
+			if err != nil {
+				t.Fatal(err)
+			}
+			// httptest requests carry Host: example.com.
+			req := httptest.NewRequest(http.MethodPost, "/api/v1/relay", strings.NewReader("x"))
+			for key, value := range tc.headers {
+				req.Header.Set(key, value)
+			}
+			rec := httptest.NewRecorder()
+
+			server.ServeHTTP(rec, req)
+
+			if rec.Code != tc.code || (calls == 1) != (tc.code == http.StatusOK) {
+				t.Errorf("got %d with %d box calls, want %d", rec.Code, calls, tc.code)
+			}
+		})
+	}
+}

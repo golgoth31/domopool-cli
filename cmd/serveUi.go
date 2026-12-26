@@ -98,7 +98,13 @@ func newUIServer(assets fs.FS, box *resty.Client, configPath string, index *Inde
 		return c.Blob(http.StatusOK, "application/octet-stream", body)
 	})
 
+	// Another web page must not be able to drive the relays through this proxy.
+	crossOrigin := http.NewCrossOriginProtection()
 	e.POST("/api/*", func(c *echo.Context) error {
+		if err := crossOrigin.Check(c.Request()); err != nil {
+			logger.StdLog.Warn().Err(err).Str("origin", c.Request().Header.Get("Origin")).Msg("Command rejected")
+			return c.String(http.StatusForbidden, "Cross-origin command rejected")
+		}
 		body, err := io.ReadAll(io.LimitReader(c.Request().Body, maxCommandSize))
 		if err != nil {
 			return c.String(http.StatusBadRequest, "Unable to read command")
