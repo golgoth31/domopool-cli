@@ -1,0 +1,30 @@
+# Core
+
+CLI Go `domopool` + UI React embarquée pour piloter une box Domopool en HTTP/protobuf.
+
+## Carte
+
+- `main.go`: embed `web/build/*`, délègue à `cmd.Execute`.
+- `cmd/`: une commande Cobra par fichier; `root.go` flags/config.
+- `internal/domoClient`: client Resty vers la box.
+- `internal/domoConfig`: GET config protobuf.
+- `internal/log`: loggers zerolog CLI.
+- `configs/`: nom de service + Version/GitCommit/BuildDate injectés par ldflags.
+- `web/`: dashboard CRA. Détails: `mem:web/core`.
+- Commandes et API box: `mem:cli/core`.
+
+## Invariants
+
+- La box par défaut est `192.168.11.183:80` en HTTP. Config utilisateur: `~/.domopool-cli.yaml`.
+- Flags persistants: `--box-host`, `--box-port`, `--box-scheme`, `--api-version`, `--config`, `--debug`.
+- L'UI n'est servie que si `web/build` existe; `serveUi` écoute `:8080` et proxifie `/api/*`.
+- `web/src/proto/domopool_pb.js` est généré; ne pas l'éditer à la main.
+- Release Docker uniquement sur tags `v*.*.*` via `.github/workflows/release.yml`.
+- Pas de tests Go dans le dépôt.
+
+## Autres mémoires
+
+- Stack et pins: `mem:tech_stack`.
+- Commandes de dev/build: `mem:suggested_commands`.
+- Style et patterns: `mem:conventions`.
+- Contrôles de fin de tâche: `mem:task_completion`.
